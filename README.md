@@ -35,7 +35,7 @@ Some datasets are inaccessible from the public internet and are listed separatel
   - [Generic detection, segmentation, and classification benchmarks](#generic-detection-segmentation-and-classification-benchmarks)
   - [Object counting](#object-counting)
   - [Object-centric and instance retrieval](#object-centric-and-instance-retrieval)
-- [Specialised collections](#specialised-collections)
+- [Specialized collections](#specialized-collections)
   - [Clothing](#clothing)
   - [Trash and waste](#trash-and-waste)
   - [Continual learning (with few-shot character)](#continual-learning-with-few-shot-character)
@@ -85,8 +85,8 @@ Some datasets are inaccessible from the public internet and are listed separatel
 | Dataset | Original task | Data/Labels | Scale | Notes |
 |---|---|---|---|---|
 | [InsDet](https://insdet.github.io/) | Instance retrieval / recognition; instance detection | RGB, multi-view, mask, bbox, image class | ~2.4k profile images + 160 scene images / 100 instances | 100 object instances captured turntable-style on white background, then placed in 160 high-resolution cluttered scenes|
-| [OCID (Object Clutter Indoor Dataset)](https://www.acin.tuwien.ac.at/en/vision-for-robotics/software-tools/object-clutter-indoor-dataset/) | Instance segmentation | RGB-D, point-wise mask, point cloud | ~2.3k labelled point clouds / up to 20 objects/scene | Built with the EasyLabel semi-automatic tool; clutter is graded by adding objects one at a time, so the same scene appears at multiple difficulty levels, though object-model variety is limited; 640x480 resolution.|
-| [OCID-Ref](https://github.com/lluma/OCID-Ref) | Referring-expression grounding; object detection | RGB, RGB-D, bbox, text, attributes, relations | ~2.3k scenes / ~310k referring expressions | Extends OCID with visual attributes and spatial/colour relations; focused on grounding occluded targets using 2D and 3D information|
+| [OCID (Object Clutter Indoor Dataset)](https://www.acin.tuwien.ac.at/en/vision-for-robotics/software-tools/object-clutter-indoor-dataset/) | Instance segmentation | RGB-D, point-wise mask, point cloud | ~2.3k labeled point clouds / up to 20 objects/scene | Built with the EasyLabel semi-automatic tool; clutter is graded by adding objects one at a time, so the same scene appears at multiple difficulty levels, though object-model variety is limited; 640x480 resolution.|
+| [OCID-Ref](https://github.com/lluma/OCID-Ref) | Referring-expression grounding; object detection | RGB, RGB-D, bbox, text, attributes, relations | ~2.3k scenes / ~310k referring expressions | Extends OCID with visual attributes and spatial/color relations; focused on grounding occluded targets using 2D and 3D information|
 | [STIOS (Stereo Instances on Surfaces)](https://www.dlr.de/en/rm/research/publications-and-downloads/datasets/stereoinstancesonsurfaces) | Unknown-object instance segmentation | RGB, RGB-D, stereo multi-view, mask, image class | 2 sensors / 192 samples per sensor / 8 scenes / 15 objects| Evaluation-only set, no training split; covers textureless and texture-rich surfaces for stereo and RGB-D segmentation, with objects drawn from the [YCB Video Dataset](https://journals.sagepub.com/doi/full/10.1177/0278364917700714)|
 | [UW-IS Occluded](https://figshare.com/articles/dataset/UW_Indoor_Scenes_UW-IS_Occluded_Dataset/20506506) | Object detection / instance recognition | RGB-D, video, bbox, mask, 6D pose | ~8.5k images / 20 classes / ~43k instances | Successor to the original UW-IS dataset; robot-eye RealSense D435 capture across lounge and warehouse scenes with explicit illumination and occlusion variation|
 | [FewSOL](https://irvlutd.github.io/FewSOL/) | Few-shot learning; classification, segmentation | RGB-D, multi-view, mask, 6D pose, attributes, synthetic | 9 views each for 336 real objects / 198 classes, 330 synthetic 3D objects from "Google scanned objects" (40k rendered cluttered scenes á 7 views) | Clean multi-view few-shot support sets of single objects; incorporates the real cluttered scenes of [OCID](#generic-indoor-scenes-and-instance-recognition) (its objects can be assigned to 52 FewSOL classes) as real test set.|
@@ -106,7 +106,7 @@ Some datasets are inaccessible from the public internet and are listed separatel
 
 | Dataset | Original task | Data/Labels | Scale | Notes |
 |---|---|---|---|---|
-| [CUB-200-2011](https://www.vision.caltech.edu/datasets/cub_200_2011/) | Fine-grained image classification | RGB, image class, bbox, mask, 15 part keypoints, 312 binary attributes | ~11.8k images / 200 classes | Popular fine-grained recognition and part-localisation benchmark; the part keypoints and binary attributes provide semantic supervision beyond class labels|
+| [CUB-200-2011](https://www.vision.caltech.edu/datasets/cub_200_2011/) | Fine-grained image classification | RGB, image class, bbox, mask, 15 part keypoints, 312 binary attributes | ~11.8k images / 200 classes | Popular fine-grained recognition and part-localization benchmark; the part keypoints and binary attributes provide semantic supervision beyond class labels|
 | [iNaturalist 2021](https://github.com/visipedia/inat_comp/tree/master/2021) | Fine-grained species classification | RGB, image class | ~2.7M train + 100k val + 500k test images / 10k classes | Geographically diverse citizen-science imagery with clutter, foliage, and occlusion; the 2021 release is class-balanced at roughly 300 train images per species|
 
 #### Construction sites and PPE
@@ -139,7 +139,7 @@ Some datasets are inaccessible from the public internet and are listed separatel
 |---|---|---|---|---|
 | [CD-FSOD](https://github.com/lovelyqian/CDFSOD-benchmark) | Cross-domain few-shot object detection | RGB, bbox | Target-specific: ArTaxOr, Clipart1k, DeepFish, DIOR, NEU-DET, UODD | Aggregates target domains with COCO as source for K-shot evaluation, explicitly exposing domain-shift failure modes of FSOD. There is a corresponding CVPR challenge [NTIRE](https://www.codabench.org/competitions/12873/)|
 | [CIFAR-FS / FC100](https://github.com/bertinetto/r2d2) | Few-shot classification | RGB, image class | 60k images / 100 classes at 32×32 | Both are derived from CIFAR-100; CIFAR-FS uses a random 64/16/20 class split, while FC100 uses 60/20/20 classes from disjoint super-classes to reduce semantic leakage |
-| [FSOD-1000](https://github.com/fanq15/Few-Shot-Object-Detection-Dataset) | Few-shot object detection | RGB, bbox, image class | ~66k images / 1k classes / ~182k instances | Purpose-built FSOD benchmark; uses 800 train and 200 test categories, with test categories chosen to maximise semantic distance from train categories and low-quality boxes pruned for support-set quality |
+| [FSOD-1000](https://github.com/fanq15/Few-Shot-Object-Detection-Dataset) | Few-shot object detection | RGB, bbox, image class | ~66k images / 1k classes / ~182k instances | Purpose-built FSOD benchmark; uses 800 train and 200 test categories, with test categories chosen to maximize semantic distance from train categories and low-quality boxes pruned for support-set quality |
 | [LVIS](https://www.lvisdataset.org/) | Instance segmentation | RGB, mask, bbox, image class | ~160k images / ~1.2k classes / ~2M instances | Federated long-tail re-annotation of COCO 2017 with high-quality boundary masks; the rare/common/frequent split is routinely used as an implicit few-shot benchmark |
 | [*mini*ImageNet](https://github.com/yaoyao-liu/mini-imagenet-tools) | Few-shot classification | RGB, image class | ~60k images at 84×84 / 100 classes / 64/16/20 split | Widely-used few-shot benchmark; downsampled from ImageNet and not officially redistributed, so typically regenerated from full ImageNet |
 | [COCO](https://cocodataset.org/) | Instance segmentation, detection, captioning, keypoints | RGB, mask, bbox, image class, captions, keypoints | ~330k images / 80 classes / ~2.5M instances | The dominant general-purpose detection/segmentation benchmark; FSOD and FSIS literature commonly re-splits COCO into base/novel class subsets, for example 60/20|
@@ -163,7 +163,7 @@ Some datasets are inaccessible from the public internet and are listed separatel
 
 ---
 
-### Specialised collections
+### Specialized collections
 
 #### Clothing
 
